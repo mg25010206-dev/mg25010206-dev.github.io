@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김민지 — 소개</title>
+<meta name="description" content="21살 예비 간호사 김민지의 자기소개 페이지.">
+<meta property="og:title" content="김민지 — 소개">
+<meta property="og:description" content="21살 예비 간호사 김민지의 자기소개 페이지.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌼</text></svg>">
+<style>
+  :root {
+    --ground: #FCF4D9;
+    --surface: #FFFDF4;
+    --surface-warm: #FBEEBE;
+    --ink: #463714;
+    --ink-soft: #7A6733;
+    --muted: #B3A164;
+    --line: #EEE0AF;
+    --coral: #E9AE27;
+    --coral-deep: #BC821A;
+    --sage: #F2D368;
+    --sage-deep: #927414;
+    --glow-a: #FBE49A;
+    --glow-b: #F6EBB4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #241D0E; --surface: #2F2713; --surface-warm: #382E15;
+      --ink: #F8EFD6; --ink-soft: #D6C591; --muted: #A08F5F; --line: #453919;
+      --coral: #F2C64B; --coral-deep: #F2C64B; --sage: #EAD584; --sage-deep: #EAD584;
+      --glow-a: #4a3b13; --glow-b: #3c3512;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "맑은 고딕", -apple-system, system-ui, sans-serif;
+    background:
+      radial-gradient(60% 45% at 82% 8%, var(--glow-a) 0%, transparent 60%),
+      radial-gradient(50% 40% at 8% 30%, var(--glow-b) 0%, transparent 55%),
+      var(--ground);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(1.2rem, 4vw, 3rem);
+    display: flex;
+    justify-content: center;
+  }
+
+  .wrap { width: 100%; max-width: 640px; }
+
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .18s; } .d3 { animation-delay: .32s; }
+  .d4 { animation-delay: .46s; } .d5 { animation-delay: .6s; } .d6 { animation-delay: .74s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+  }
+
+  .hero { text-align: center; padding: clamp(2rem, 6vw, 3.5rem) 0 2.5rem; }
+  .avatar {
+    width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 1.4rem;
+    display: grid; place-items: center; font-size: 2.6rem;
+    background: linear-gradient(150deg, var(--coral), var(--sage));
+    box-shadow: 0 12px 30px -10px var(--coral);
+  }
+  .greet { color: var(--coral-deep); font-weight: 700; letter-spacing: .02em; font-size: .95rem; margin: 0 0 .5rem; }
+  .name {
+    font-size: clamp(2.8rem, 11vw, 4rem); font-weight: 800; letter-spacing: -.02em;
+    margin: 0; line-height: 1.05; text-wrap: balance;
+  }
+  .name .en { display: block; font-size: .95rem; font-weight: 600; letter-spacing: .32em;
+    color: var(--muted); margin-top: .7rem; text-transform: uppercase; }
+  .tagline {
+    font-size: clamp(1.08rem, 3.8vw, 1.28rem); color: var(--ink-soft);
+    max-width: 30ch; margin: 1.4rem auto 1.7rem;
+    line-height: 1.85; font-weight: 500; letter-spacing: -.01em;
+  }
+  .tagline-accent {
+    display: inline-block; margin-top: .15rem;
+    font-weight: 800; font-size: 1.12em; color: var(--coral-deep); letter-spacing: 0;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .chip {
+    font-size: .84rem; font-weight: 600; padding: .38rem .85rem; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+  }
+
+  section { margin-top: 1.15rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 22px; padding: clamp(1.4rem, 4vw, 2rem);
+    box-shadow: 0 1px 0 rgba(0,0,0,.02);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--sage-deep); margin: 0 0 .9rem;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--sage); }
+  .about-text { margin: 0; font-size: 1.05rem; color: var(--ink); }
+  .about-text b { color: var(--coral-deep); font-weight: 700; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+  @media (max-width: 460px) { .grid2 { grid-template-columns: 1fr; } }
+  .tile {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    padding: 1.35rem; display: flex; flex-direction: column; gap: .35rem;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .tile:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -18px var(--coral); border-color: var(--coral); }
+  .tile .ico { font-size: 1.8rem; }
+  .tile .t { font-weight: 700; font-size: 1.1rem; }
+  .tile .s { font-size: .9rem; color: var(--ink-soft); }
+
+  .mbti { background: linear-gradient(150deg, var(--surface-warm), var(--surface)); }
+  .mbti-top { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+  .mbti-code {
+    font-size: clamp(2.2rem, 9vw, 3rem); font-weight: 800; letter-spacing: .04em;
+    background: linear-gradient(120deg, var(--coral), var(--sage-deep));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .mbti-name { font-size: 1rem; font-weight: 700; color: var(--ink-soft); }
+  .mbti-desc { margin: .8rem 0 0; color: var(--ink-soft); font-size: 1rem; }
+
+  .vow { text-align: center; padding: clamp(1.8rem, 5vw, 2.6rem); }
+  .vow .mark { font-size: 2rem; color: var(--coral); line-height: 1; }
+  .vow p { font-size: clamp(1.15rem, 4vw, 1.4rem); font-weight: 700; margin: .6rem auto 0;
+    max-width: 24ch; text-wrap: balance; color: var(--ink); }
+
+  .nav { margin-top: 1.6rem; display: flex; justify-content: center; }
+  .nav a {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .88rem; font-weight: 700; text-decoration: none;
+    color: var(--coral-deep); background: var(--surface);
+    border: 1.5px solid var(--coral); border-radius: 999px;
+    padding: .6rem 1.2rem; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .nav a:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px var(--coral-deep); }
+  .nav a:focus-visible { outline: 3px solid var(--sage-deep); outline-offset: 3px; }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2.4rem 0 .5rem; }
+  footer .heart { color: var(--coral); }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div class="avatar rise d1">🌼</div>
+      <p class="greet rise d1">안녕하세요, 만나서 반가워요</p>
+      <h1 class="name rise d2">김민지<span class="en">Kim Min-ji</span></h1>
+      <p class="tagline rise d3">사람을 좋아하고,<br>사람을 돌보는 걸 꿈꾸는<br><span class="tagline-accent">예비 간호사</span></p>
+      <div class="chips rise d3">
+        <span class="chip">21살</span>
+        <span class="chip">기독간호대학교 2학년</span>
+        <span class="chip">ENFJ</span>
+      </div>
+    </header>
+
+    <section class="rise d4">
+      <div class="card">
+        <p class="eyebrow">소개</p>
+        <p class="about-text">
+          기독간호대학교 2학년에 재학 중인 스물한 살, 김민지예요.
+          언젠가 <b>사명감을 가진 간호사</b>가 되어 아픈 사람들 곁을 지키는 것이 저의 꿈이에요.
+          처음 만나는 사람과도 금세 편해지는 <b>좋은 친화력</b>이 저의 가장 큰 무기랍니다. 🙂
+        </p>
+      </div>
+    </section>
+
+    <section class="rise d4">
+      <p class="eyebrow" style="padding-left:.3rem;">이런 걸 좋아해요</p>
+      <div class="grid2">
+        <div class="tile">
+          <span class="ico">💪</span>
+          <span class="t">운동</span>
+          <span class="s">몸도 마음도 건강하게, 꾸준히</span>
+        </div>
+        <div class="tile">
+          <span class="ico">🎮</span>
+          <span class="t">게임 (롤)</span>
+          <span class="s">한 판의 팀워크가 주는 짜릿함</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rise d5">
+      <div class="card mbti">
+        <p class="eyebrow">성격 유형</p>
+        <div class="mbti-top">
+          <span class="mbti-code">ENFJ</span>
+          <span class="mbti-name">정의로운 사회운동가</span>
+        </div>
+        <p class="mbti-desc">
+          사람들과 함께일 때 가장 빛나는 유형이에요.
+          따뜻한 마음으로 주변을 챙기고, 함께 좋은 방향으로 나아가는 걸 좋아해요 —
+          간호사라는 꿈과 꼭 닮았죠.
+        </p>
+      </div>
+    </section>
+
+    <section class="rise d6">
+      <div class="card vow">
+        <span class="mark">❝</span>
+        <p>따뜻한 손길이 필요한 곳에, 사명감을 품고 달려가는 간호사가 될게요.</p>
+      </div>
+    </section>
+
+    <nav class="nav rise d6">
+      <a href="index.html">🩺 처방전 보러 가기 →</a>
+    </nav>
+
+    <footer class="rise d6">
+      made with <span class="heart">♥</span> · 김민지
+    </footer>
+
+  </div>
+
+</body>
+</html>

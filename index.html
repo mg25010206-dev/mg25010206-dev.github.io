@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김민지 처방전</title>
+<meta name="description" content="21살 예비 간호사 김민지를 소개합니다.">
+<meta property="og:title" content="김민지 처방전">
+<meta property="og:description" content="21살 예비 간호사 김민지를 소개합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+<style>
+  :root {
+    --bg: #F0E4B8;
+    --paper: #FEFBEF;
+    --paper-alt: #FBF3D6;
+    --ink: #3E3316;
+    --ink-soft: #7C6B3B;
+    --muted: #AC9C6C;
+    --line: #DBCB92;
+    --gold: #D69E22;
+    --gold-deep: #A9781A;
+    --clinic: #4E8C6A;
+    --clinic-deep: #3C6E53;
+    --stamp: #C6543F;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17130A; --paper: #241E10; --paper-alt: #2C2513;
+      --ink: #F6EED5; --ink-soft: #CFBE8C; --muted: #928348; --line: #483D1C;
+      --gold: #EEC24C; --gold-deep: #EEC24C; --clinic: #83BC98; --clinic-deep: #83BC98;
+      --stamp: #E58067;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "맑은 고딕", -apple-system, system-ui, sans-serif;
+    background:
+      radial-gradient(70% 50% at 85% 0%, rgba(214,158,34,.18) 0%, transparent 60%),
+      var(--bg);
+    color: var(--ink); min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: clamp(1rem, 4vw, 3rem);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* prescription pad */
+  .rx {
+    position: relative; width: 100%; max-width: 560px;
+    background:
+      repeating-linear-gradient(var(--paper), var(--paper) 37px, var(--line) 37px, var(--line) 38px);
+    background-color: var(--paper);
+    border-radius: 4px;
+    box-shadow: 0 24px 60px -24px rgba(80,60,10,.5), 0 2px 0 rgba(0,0,0,.04);
+    overflow: hidden;
+    opacity: 0; transform: translateY(22px) rotate(-.4deg);
+    animation: enter .9s cubic-bezier(.2,.75,.2,1) forwards;
+  }
+  @keyframes enter { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rx { animation: none; opacity: 1; transform: none; } }
+
+  .perf {
+    height: 16px;
+    background:
+      radial-gradient(circle at 10px 16px, var(--bg) 5px, transparent 5.5px) 0 0/20px 16px repeat-x;
+    background-color: var(--clinic);
+  }
+
+  .pad { padding: clamp(1.4rem, 5vw, 2.4rem); }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    padding-bottom: 1rem; border-bottom: 2px solid var(--clinic); }
+  .brand { display: flex; gap: .7rem; align-items: center; }
+  .cross {
+    width: 42px; height: 42px; border-radius: 11px; flex: none;
+    display: grid; place-items: center; color: #fff; font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(150deg, var(--clinic), var(--clinic-deep));
+    box-shadow: 0 8px 18px -8px var(--clinic-deep);
+  }
+  .brand h1 { margin: 0; font-size: 1.18rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
+  .brand p { margin: .15rem 0 0; font-size: .66rem; letter-spacing: .28em; color: var(--clinic-deep);
+    font-weight: 700; text-transform: uppercase; }
+  .docket { text-align: right; font-size: .72rem; color: var(--ink-soft); line-height: 1.7; white-space: nowrap;
+    font-family: "SF Mono", "D2Coding", "Consolas", "Courier New", monospace; }
+  .docket b { color: var(--stamp); font-size: .82rem; }
+
+  .rxtitle { display: flex; align-items: baseline; gap: .6rem; margin: 1.3rem 0 .3rem; }
+  .rxtitle .rx-sym { font-family: Georgia, "Times New Roman", serif; font-size: 2.4rem; font-weight: 700;
+    color: var(--gold); line-height: 1; }
+  .rxtitle .rx-lab { font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--muted); }
+  .rxtitle .rx-ko { font-size: 1.15rem; font-weight: 800; }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.4rem; margin: 1.1rem 0 .4rem; }
+  .field { display: flex; align-items: baseline; gap: .5rem; }
+  .field .k { font-size: .72rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .field .v { flex: 1; font-weight: 700; color: var(--ink); font-size: .98rem;
+    border-bottom: 1.5px dotted var(--line); padding-bottom: .1rem; }
+  .field.full { grid-column: 1 / -1; }
+
+  .dx {
+    margin: 1.1rem 0 .4rem; padding: .9rem 1rem; border-radius: 10px;
+    background: var(--paper-alt); border: 1px dashed var(--gold);
+  }
+  .dx .k { font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold-deep); margin: 0 0 .3rem; }
+  .dx p { margin: 0; font-size: 1rem; color: var(--ink); font-weight: 600; }
+
+  .list-lab { margin: 1.4rem 0 .5rem; font-size: .68rem; font-weight: 800; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--clinic-deep); }
+  .rows { display: flex; flex-direction: column; gap: .1rem; }
+  .row {
+    display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center;
+    padding: .7rem .2rem; border-bottom: 1px solid var(--line);
+    transition: background .2s ease, padding-left .2s ease;
+  }
+  .row:hover { background: var(--paper-alt); padding-left: .6rem; }
+  .row .no { font-family: "SF Mono","Consolas",monospace; font-size: .8rem; color: var(--muted); font-weight: 700; }
+  .row .rx-name { font-weight: 800; font-size: 1.02rem; }
+  .row .rx-name span { display: block; font-weight: 500; font-size: .82rem; color: var(--ink-soft); margin-top: .1rem; }
+  .row .dose { font-size: .74rem; color: var(--clinic-deep); font-weight: 700; text-align: right;
+    white-space: nowrap; background: rgba(78,140,106,.14);
+    padding: .28rem .6rem; border-radius: 999px; }
+
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 1.8rem; gap: 1rem; }
+  .sign .k { font-size: .68rem; color: var(--muted); font-weight: 700; letter-spacing: .1em; }
+  .sign .name { font-size: 1.5rem; font-weight: 800; color: var(--ink); margin-top: .1rem;
+    border-bottom: 2px solid var(--ink); padding-bottom: .15rem; display: inline-block;
+    font-style: italic; letter-spacing: .02em; }
+  .sign .role { font-size: .74rem; color: var(--ink-soft); margin-top: .35rem; }
+
+  .stamp {
+    flex: none; width: 104px; height: 104px; border-radius: 50%;
+    border: 3px solid var(--stamp); color: var(--stamp);
+    display: grid; place-content: center; text-align: center; gap: .12rem;
+    transform: rotate(-13deg); opacity: .9;
+    box-shadow: inset 0 0 0 2px var(--stamp);
+  }
+  .stamp .s-top { font-size: .58rem; font-weight: 800; letter-spacing: .12em; }
+  .stamp .s-mid { font-size: 1.15rem; font-weight: 900; line-height: 1; letter-spacing: .02em; }
+  .stamp .s-bot { font-size: .52rem; font-weight: 700; letter-spacing: .18em; }
+
+  .note { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px dashed var(--line);
+    font-size: .72rem; color: var(--muted); text-align: center; line-height: 1.7; }
+  .note .heart { color: var(--stamp); }
+
+  /* page nav */
+  .nav { margin-top: 1.6rem; display: flex; justify-content: center; }
+  .nav a {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .88rem; font-weight: 700; text-decoration: none;
+    color: var(--clinic-deep); background: var(--paper);
+    border: 1.5px solid var(--clinic); border-radius: 999px;
+    padding: .6rem 1.2rem; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .nav a:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px var(--clinic-deep); }
+  .nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+  <article class="rx">
+    <div class="perf"></div>
+    <div class="pad">
+
+      <header class="head">
+        <div class="brand">
+          <div class="cross">✚</div>
+          <div>
+            <h1>민지 케어 클리닉</h1>
+            <p>Minji Care Clinic</p>
+          </div>
+        </div>
+        <div class="docket">
+          처방전 No. <b>21</b><br>
+          발급일 · 2026<br>
+          유효기간 · 평생
+        </div>
+      </header>
+
+      <div class="rxtitle">
+        <span class="rx-sym">℞</span>
+        <span class="rx-lab">Prescription</span>
+        <span class="rx-ko">처방전</span>
+      </div>
+
+      <section class="fields">
+        <div class="field"><span class="k">성명</span><span class="v">김민지</span></div>
+        <div class="field"><span class="k">나이</span><span class="v">21세</span></div>
+        <div class="field full"><span class="k">소속</span><span class="v">기독간호대학교 2학년</span></div>
+        <div class="field"><span class="k">유형</span><span class="v">ENFJ</span></div>
+        <div class="field"><span class="k">상태</span><span class="v">아주 양호 😊</span></div>
+      </section>
+
+      <div class="dx">
+        <p class="k">진단 · Diagnosis</p>
+        <p>사람을 좋아하고, 사람을 돌보고 싶어 하는 마음. <br>완치 불가 — 평생 지속 예정입니다. 🌿</p>
+      </div>
+
+      <p class="list-lab">▸ 처방 내역 · Take as directed</p>
+      <div class="rows">
+        <div class="row">
+          <span class="no">01</span>
+          <span class="rx-name">사명감<span>언젠가 좋은 간호사가 되기 위한 마음</span></span>
+          <span class="dose">매일 아침·저녁 · 평생</span>
+        </div>
+        <div class="row">
+          <span class="no">02</span>
+          <span class="rx-name">운동<span>몸도 마음도 튼튼하게</span></span>
+          <span class="dose">1일 1회</span>
+        </div>
+        <div class="row">
+          <span class="no">03</span>
+          <span class="rx-name">게임 · 롤<span>팀워크와 짜릿함 보충용</span></span>
+          <span class="dose">필요 시 복용</span>
+        </div>
+        <div class="row">
+          <span class="no">04</span>
+          <span class="rx-name">친화력 &amp; 웃음<span>만나는 모든 사람에게</span></span>
+          <span class="dose">ENFJ 정량</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="sign">
+          <div class="k">담당 · Signed by</div>
+          <div class="name">김민지</div>
+          <div class="role">예비 간호사 · Nurse-to-be</div>
+        </div>
+        <div class="stamp">
+          <span class="s-top">예비간호사</span>
+          <span class="s-mid">사명감<br>100%</span>
+          <span class="s-bot">MINJI</span>
+        </div>
+      </div>
+
+      <p class="note">
+        본 처방전은 김민지를 소개하기 위해 발급되었습니다.<br>
+        made with <span class="heart">♥</span> · 민지 케어 클리닉
+      </p>
+
+    </div>
+  </article>
+
+  <nav class="nav">
+    <a href="about.html">🌼 더 자세한 소개 보기 →</a>
+  </nav>
+
+</body>
+</html>
